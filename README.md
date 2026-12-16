@@ -57,13 +57,15 @@ Remove-Item data\verify_tasks.json -ErrorAction SilentlyContinue
 
 ### 2. Хронологія SDD
 
-| Фаза | Файл / розділ | Коміт | Що перевірено / вирішено |
+| Фаза | Файл / розділ | Посилання на коміт (історична версія) | Що перевірено / вирішено |
 |---|---|---|---|
-| 1. Дослід | `notebooks/01_experiment.ipynb` | `7a3ebd2` | Зафіксовано 10 синтетичних випадків, порівняно правила та LLM (`V1` vs `V2`), виявлено необхідність змістової перевірки чисел та статусу `needs_clarification`. |
-| 2. Специфікація (`constitution`, `specify`) | `specs/CONSTITUTION.md`, `CHANGE-SPEC.md` | `3d1671a` | Визначено всі 3 ендпоінти, коди HTTP, формат відмов, критерії AC-1..AC-5 та матрицю перевірки до написання коду. |
-| 3. Уточнення, план, задачі (`clarify`, `plan`, `tasks`) | `specs/PLAN-AND-TASKS.md` | `5a8b481` | Зафіксовано формат JSON-сховища (`TASKS_STORAGE_PATH`), кастомний 422-контракт, архітектуру модулів `app/` і задачі T1–T4. |
-| 4. Реалізація й тести (`implement`) | `app/`, `tests/test_api.py` | `44aa3b7` | Реалізовано FastAPI-сервіс, валідатор, сховище та 9 автотестів (`pytest`: 9 passed), включно з тестом чутливості валідатора. |
-| 5. Зовнішня перевірка та звірка (`converge`) | `notebooks/02_api_verification.ipynb`, `README.md` | *(фінальний коміт)* | Виконано HTTP-перевірку проти запущених серверів: 8 детермінованих сценаріїв `passed`, жива інтеграція `not_run`. |
+| 1. Дослід | [notebooks/01_experiment.ipynb](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/7a3ebd2/notebooks/01_experiment.ipynb) | [`7a3ebd2`](https://github.com/kksand3r/coding-tasks-catalog-lab1/commit/7a3ebd2) | Зафіксовано 10 синтетичних випадків, порівняно правила та LLM (`V1` vs `V2`), виявлено необхідність змістової перевірки чисел та статусу `needs_clarification`. |
+| 2. Специфікація (`constitution`, `specify`) | [specs/CONSTITUTION.md](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/3d1671a/specs/CONSTITUTION.md), [CHANGE-SPEC.md](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/3d1671a/CHANGE-SPEC.md) | [`3d1671a`](https://github.com/kksand3r/coding-tasks-catalog-lab1/commit/3d1671a) | Визначено всі 3 ендпоінти, коди HTTP, формат відмов, критерії AC-1..AC-5 та матрицю перевірки до написання коду. |
+| 3. Уточнення, план, задачі (`clarify`, `plan`, `tasks`) | [specs/PLAN-AND-TASKS.md](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/5a8b481/specs/PLAN-AND-TASKS.md) | [`5a8b481`](https://github.com/kksand3r/coding-tasks-catalog-lab1/commit/5a8b481) | Зафіксовано формат JSON-сховища (`TASKS_STORAGE_PATH`), кастомний 422-контракт, архітектуру модулів `app/` і задачі T1–T4. |
+| 4. Реалізація й тести (`implement`) | [app/](https://github.com/kksand3r/coding-tasks-catalog-lab1/tree/44aa3b7/app), [tests/test_api.py](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/44aa3b7/tests/test_api.py) | [`44aa3b7`](https://github.com/kksand3r/coding-tasks-catalog-lab1/commit/44aa3b7) | Реалізовано FastAPI-сервіс, валідатор, сховище та 9 автотестів (`pytest`: 9 passed), включно з тестом чутливості валідатора. |
+| 5. Зовнішня перевірка та звірка (`converge`) | [notebooks/02_api_verification.ipynb](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/cb31d0a/notebooks/02_api_verification.ipynb), [README.md](https://github.com/kksand3r/coding-tasks-catalog-lab1/blob/cb31d0a/README.md) | [`cb31d0a`](https://github.com/kksand3r/coding-tasks-catalog-lab1/commit/cb31d0a) | Виконано HTTP-перевірку проти запущених серверів: 8 детермінованих сценаріїв `passed`, жива інтеграція `not_run`. |
+
+Остаточно подана версія роботи: гілка `main` (посилання на коміти вище).
 
 ### 3. Результати першого notebook (`notebooks/01_experiment.ipynb`)
 - На 10 фіксованих випадках просте правило впоралося лише з шаблонними записами, тоді як підготовлені відповіді `V2` (з явною забороною вигадувати відсутні дані) забезпечили 10/10 збігів із очікуваннями (порівняно з 8/10 у `V1`, де модель вигадала поля для `C07` і `C08`).
